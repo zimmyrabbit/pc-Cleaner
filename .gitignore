@@ -1,0 +1,19 @@
+# 빌드 결과 (PC 경로와 검사한 프로그램 목록이 들어간다)
+bin/
+obj/
+publish/
+TestResults/
+
+# 개인 설정
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# 실행 기록과 내보낸 목록
+*.log
+*.csv
+*.reg
+
+.env

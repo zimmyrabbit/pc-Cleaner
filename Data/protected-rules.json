@@ -1,0 +1,153 @@
+{
+  "protected": [
+    {
+      "category": "Visual C++ 재배포 패키지",
+      "patterns": ["Microsoft Visual C++ * Redistributable*"],
+      "reason": "수많은 프로그램·게임·드라이버 유틸이 VCRUNTIME140.dll 없음 오류로 실행 안 됨. x86도 64비트 PC에서 필요"
+    },
+    {
+      "category": ".NET 런타임",
+      "patterns": ["Microsoft .NET*Runtime*", "Microsoft Windows Desktop Runtime*", "Microsoft ASP.NET Core*", ".NET Framework*"],
+      "reason": ".NET 기반 프로그램(사내 WinForm 툴 포함) 실행 불가"
+    },
+    {
+      "category": "WebView2",
+      "patterns": ["Microsoft Edge WebView2 Runtime"],
+      "reason": "Office, Teams, 위젯, 각종 앱 화면이 하얗게 뜨거나 로그인 창이 안 열림"
+    },
+    {
+      "category": "Microsoft Edge",
+      "patterns": ["Microsoft Edge", "Microsoft Edge Update"],
+      "reason": "윈도우 내부 웹 연동(도움말, 일부 설정, PDF 기본 열기) 깨짐. 원래 공식적으로도 제거 비권장"
+    },
+    {
+      "category": "Windows 업데이트 구성요소",
+      "patterns": ["Microsoft Update Health Tools", "Update for*Windows*", "KB*", "*보안 업데이트*"],
+      "reason": "윈도우 업데이트·보안 패치 실패"
+    },
+    {
+      "category": "그래픽 드라이버",
+      "patterns": ["Intel* Graphics*", "NVIDIA Graphics Driver*", "*Display Driver*", "AMD Software*", "Intel Graphics Command Center"],
+      "reason": "해상도 고정, 외부 모니터·밝기 조절 불가, 화면 깜빡임"
+    },
+    {
+      "category": "오디오 드라이버",
+      "patterns": ["Realtek* Audio*", "Realtek Audio Console", "Dolby*", "Waves MaxxAudio*", "Conexant*"],
+      "reason": "소리 안 나옴, 마이크 인식 실패, 이어폰 잭 감지 불가"
+    },
+    {
+      "category": "칩셋·전원·발열",
+      "patterns": ["Intel* Chipset*", "Intel* Management Engine*", "Intel* Dynamic Tuning*", "Intel* Innovation Platform Framework*", "*DPTF*", "AMD Chipset*"],
+      "reason": "팬·발열 제어 이상, 배터리 급감, 성능 쓰로틀링, 절전 복귀 실패"
+    },
+    {
+      "category": "저장장치 드라이버",
+      "patterns": ["Intel* Rapid Storage*", "Intel* Optane*", "*VMD*"],
+      "reason": "디스크 성능 저하, 심하면 부팅 디스크 인식 실패(블루스크린)"
+    },
+    {
+      "category": "입력장치",
+      "patterns": ["Intel* Serial IO*", "Synaptics*", "ELAN*", "*Precision Touchpad*", "*Touchpad*"],
+      "reason": "터치패드 먹통, 제스처 불가"
+    },
+    {
+      "category": "무선·블루투스",
+      "patterns": ["Intel* Wireless*", "Intel* PROSet*", "Intel* Bluetooth*", "Realtek* Bluetooth*", "Killer*", "Qualcomm*"],
+      "reason": "와이파이·블루투스 사라짐 → 인터넷이 끊겨 드라이버 재설치도 어려워짐"
+    },
+    {
+      "category": "기타 장치",
+      "patterns": ["Realtek* Card Reader*", "*Thunderbolt*", "Intel* USB*", "*Fingerprint*", "*Windows Hello*", "*Camera*Driver*"],
+      "reason": "SD카드·썬더볼트 독·지문/얼굴 로그인·웹캠 작동 불가"
+    },
+    {
+      "category": "제조사 핵심 유틸",
+      "patterns": ["Lenovo Vantage", "*System Interface Foundation*", "Samsung Settings*", "Samsung System Support*", "LG Control Center", "HP System Event Utility", "HP Hotkey*", "ASUS System Control Interface*", "Dell* Power Manager*", "*Hotkey*", "*핫키*"],
+      "reason": "Fn 키(밝기·볼륨·키보드 백라이트) 불가, 배터리 보호(충전 80% 제한)·성능 모드 해제"
+    },
+    {
+      "category": "Windows 기능",
+      "patterns": ["Windows Subsystem for Linux", "Microsoft GameInput", "DirectX*"],
+      "reason": "WSL·Docker 동작 불가, 게임·입력장치 오류"
+    },
+    {
+      "category": "드라이버 패키지",
+      "patterns": ["Windows Driver Package - *", "Windows 드라이버 패키지 - *", "*드라이버*", "*InstallDriver*", "*칩셋*", "인텔*", "*블루투스*", "*Bluetooth*"],
+      "reason": "해당 장치 드라이버 자체가 제거됨"
+    }
+  ],
+  "caution": [
+    {
+      "category": "Office / Microsoft 365",
+      "patterns": ["Microsoft Office*", "한컴오피스*", "*Tools for Office Runtime*", "Microsoft 365*", "Microsoft Teams*"],
+      "reason": "재설치·라이선스 재인증 필요"
+    },
+    {
+      "category": "회사 보안 에이전트",
+      "patterns": ["*Agent*", "*VPN*", "*DRM*", "AhnLab*", "ESTsoft*", "*Genian*", "*Fasoo*", "*MarkAny*", "*Zscaler*", "*McAfee*", "FortiClient*", "*DBSAFER*", "*SoftCamp*"],
+      "reason": "사내망 차단, 보안 감사 이슈, 재설치 시 담당 부서 요청 필요"
+    },
+    {
+      "category": "제조사 부가 유틸",
+      "patterns": ["MyASUS", "Armoury Crate", "Dell SupportAssist", "HP Support Assistant", "Samsung Update", "LG Update"],
+      "reason": "드라이버·BIOS 업데이트 경로가 사라짐 (없어도 동작은 함)"
+    },
+    {
+      "category": "기타 런타임",
+      "patterns": ["Java*", "Python*", "Node.js", "Git*", "Docker Desktop", "NVIDIA PhysX*", "Microsoft ODBC*", "Oracle*Client*"],
+      "reason": "개발 도구·다른 프로그램이 의존할 수 있음"
+    },
+    {
+      "category": "인증서·뱅킹 보안",
+      "patterns": ["*Veraport*", "*nProtect*", "*TouchEn*", "*IPinside*", "*MagicLine*", "*AnySign*", "*Wizvera*", "*Delfino*", "*SignGATE*", "*공동인증*"],
+      "reason": "지워도 무방하지만 은행·관공서 사이트 접속 시 다시 설치됨"
+    }
+  ],
+  "appxProtected": [
+    {
+      "category": "스토어",
+      "patterns": ["Microsoft.WindowsStore"],
+      "reason": "스토어 사라짐, 복구가 매우 번거로움"
+    },
+    {
+      "category": "앱 설치 관리자",
+      "patterns": ["Microsoft.DesktopAppInstaller"],
+      "reason": "winget 및 앱 설치(.msix) 불가"
+    },
+    {
+      "category": "스토어 앱 프레임워크",
+      "patterns": ["Microsoft.VCLibs.*", "Microsoft.UI.Xaml.*", "Microsoft.NET.Native.*", "Microsoft.WindowsAppRuntime.*"],
+      "reason": "스토어 앱 전부 실행 불가 (프레임워크)"
+    },
+    {
+      "category": "Windows 보안",
+      "patterns": ["Microsoft.SecHealthUI"],
+      "reason": "Windows 보안(Defender) 화면 사라짐"
+    },
+    {
+      "category": "계정 로그인",
+      "patterns": ["Microsoft.AAD.BrokerPlugin", "Microsoft.AccountsControl"],
+      "reason": "회사/MS 계정 로그인 불가 (Office, Teams, Outlook)"
+    },
+    {
+      "category": "설정 앱",
+      "patterns": ["windows.immersivecontrolpanel"],
+      "reason": "설정 앱 안 열림"
+    },
+    {
+      "category": "셸/시작 메뉴",
+      "patterns": ["Microsoft.Windows.ShellExperienceHost", "Microsoft.Windows.StartMenuExperienceHost", "MicrosoftWindows.Client.*"],
+      "reason": "시작 메뉴·작업 표시줄·알림 센터 먹통"
+    },
+    {
+      "category": "기본 앱",
+      "patterns": ["Microsoft.Windows.Photos", "Microsoft.WindowsNotepad", "Microsoft.Paint", "Microsoft.ScreenSketch"],
+      "reason": "기본 사진 뷰어·메모장·캡처 도구 사라짐 (주의로 내려도 됨)"
+    },
+    {
+      "category": "이미지/비디오 확장",
+      "patterns": ["Microsoft.HEIFImageExtension", "Microsoft.HEVCVideoExtension", "Microsoft.VP9VideoExtensions", "Microsoft.WebpImageExtension"],
+      "reason": "아이폰 사진(HEIC)·일부 동영상 안 열림"
+    }
+  ]
+}
